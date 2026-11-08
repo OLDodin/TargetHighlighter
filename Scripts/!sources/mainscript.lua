@@ -211,35 +211,20 @@ end
 
 function ChangeClientSettings()
 	options.Update()
-	local pageIds = options.GetPageIds()
-	for pageIndex = 0, GetTableSize( pageIds ) - 1 do
-		local pageId = pageIds[pageIndex]
-		if pageIndex == 3 then
-			local groupIds = options.GetGroupIds(pageId)
-			if groupIds then
-				for groupIndex = 0, GetTableSize( groupIds ) - 1 do
-					local groupId = groupIds[groupIndex]
-					local blockIds = options.GetBlockIds( groupId )
-					for blockIndex = 0, GetTableSize( blockIds ) - 1 do
-						local blockId = blockIds[blockIndex]
-						local optionIds = options.GetOptionIds( blockId )
-						for optionIndex = 0, GetTableSize( optionIds ) - 1 do
-							local optionId = optionIds[optionIndex]
-
-							if pageIndex == 3 and groupIndex == 0 and blockIndex == 1 then 
-								if optionIndex == 0 then
-									-- толщина обводки
-									options.SetOptionCurrentIndex( optionId, 10 )
-								elseif 	optionIndex == 1 then
-									-- прозрачность обводки
-									options.SetOptionCurrentIndex( optionId, 10 )
-								end								
-							end
+	for pageIndex, pageId in ipairs(options.GetPageIds()) do
+		if pageIndex == 4 then
+			for _, groupId in ipairs(options.GetGroupIds(pageId)) do
+				for _, blockId in ipairs(options.GetBlockIds(groupId)) do
+					for _, optionId in ipairs(options.GetOptionIds(blockId)) do
+						local optionInfo = options.GetOptionInfo(optionId)
+						if optionInfo.sysCustomType == "interface_option_selection_width" then
+							options.SetOptionIndex(optionId, 10, true)
+						elseif optionInfo.sysCustomType == "interface_option_selection_alpha" then
+							options.SetOptionIndex(optionId, 10, true)
 						end
 					end
-				end		
+				end
 			end
-			options.Apply( pageId )
 		end
 	end
 end
