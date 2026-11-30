@@ -64,7 +64,8 @@ function Higlight(anObjID)
 		ClearHighlight(m_highlightObjID)
 	else
 		if m_useMode1 then
-			unit.Select( anObjID, true, nil, m_selectionColor1, 1.6 )
+			local decalObject = common.GetStateRelatedResourceGroup("Common"):GetResource("TargetSelect", ENUM_UIAliasResourceType_DecalTemplate)
+			unit.Select( anObjID, true, decalObject, m_selectionColor1, 1.6 )
 		end
 		if m_useMode2 then
 			object.Highlight( anObjID, "SELECTION", m_selectionColor2, nil, 0 )
